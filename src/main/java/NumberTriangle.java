@@ -89,8 +89,26 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        // TODO implement this method
-        return -1;
+        // iterative approach: follow the path from this node
+        NumberTriangle cur = this;
+        if (path == null || path.length() == 0) {
+            return cur.getRoot();
+        }
+        for (int i = 0; i < path.length(); i++) {
+            char c = path.charAt(i);
+            if (c == 'l') {
+                cur = cur.left;
+            } else if (c == 'r') {
+                cur = cur.right;
+            } else {
+                throw new IllegalArgumentException("Path contains invalid character: " + c);
+            }
+            if (cur == null) {
+                throw new IllegalArgumentException("Path leads to a null node at position " + i);
+            }
+        }
+        return cur.getRoot();
+
     }
 
     /** Read in the NumberTriangle structure from a file.
